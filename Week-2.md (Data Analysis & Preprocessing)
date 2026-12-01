@@ -1,0 +1,26 @@
+# Week 02 – Numerical Computing & Data Preprocessing
+
+## Day 06 – Introduction to NumPy Arrays
+- **Topics Covered:** Multi-dimensional arrays, vectorized operations, indexing, slicing, and broadcasting.
+- **Practical Work:** Replaced standard loop-based matrix and statistical calculations with vectorized NumPy operations.
+- **Takeaway:** Vectorized operations execute significantly faster and produce cleaner mathematical code than explicit loops.
+
+## Day 07 – Pandas Series & DataFrames
+- **Topics Covered:** Loading tabular datasets, inspecting schemas (`info()`, `describe()`), and row/column filtering.
+- **Practical Work:** Loaded sample tabular datasets into Pandas DataFrames and practiced conditional filtering and sorting.
+- **Takeaway:** Inspecting data types and summary statistics first helps spot schema mismatches immediately.
+
+## Day 08 – Handling Missing Values & Duplicates
+- **Topics Covered:** Detecting null entries (`isna()`), imputation strategies (mean, median, mode), and deduplication.
+- **Practical Work:** Cleaned a raw dataset containing missing fields, inconsistent casing, and duplicate records.
+- **Takeaway:** Choosing between dropping rows and imputing values depends on dataset size and feature distribution.
+
+## Day 09 – Grouping, Aggregation & Merging Datasets
+- **Topics Covered:** `groupby()` pipelines, multi-column aggregations, and relational joins (`merge`, `concat`).
+- **Practical Work:** Combined multiple related CSV tables and generated category-wise summary metrics.
+- **Takeaway:** Verifying join keys before merging prevents accidental row multiplication or dropped records.
+
+## Day 10 – Outlier Detection & Feature Transformation
+- **Topics Covered:** Interquartile range (IQR) filtering, normalization, and derived feature columns.
+- **Practical Work:** Identified statistical outliers in numerical columns and exported a clean, analysis-ready dataset.
+- **Takeaway:** Documenting every preprocessing transformation keeps data pipelines reproducible.
