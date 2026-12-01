@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Content Marketing &amp; SEO Studio – Medical Aesthetics</title>
+<style>
+:root{--bg:#faf7f5;--card:#fff;--tx:#2a2326;--mu:#6d6368;--ac:#a34a68;--ac2:#f3e3ea;--bd:#e6dce0;--ok:#2e7d5b;--warn:#b7791f;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171214;--card:#221b1f;--tx:#f1e9ec;--mu:#a99ea3;--ac:#e08aa8;--ac2:#3a2530;--bd:#3a2f34;--ok:#5fcf9d;--warn:#e6b450;--bad:#ff7b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171214;--card:#221b1f;--tx:#f1e9ec;--mu:#a99ea3;--ac:#e08aa8;--ac2:#3a2530;--bd:#3a2f34;--ok:#5fcf9d;--warn:#e6b450;--bad:#ff7b6b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:920px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 2px}
+.sub{color:var(--mu);margin:0 0 14px;font-size:.9rem}
+nav{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}
+nav button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:20px;cursor:pointer;white-space:nowrap;font:inherit;font-size:.9rem}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:.8rem;color:var(--mu);margin:10px 0 3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:170px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.btn{background:var(--ac);color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer;font:inherit;margin-top:12px}
+.btn.alt{background:var(--ac2);color:var(--ac)}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:12px;font:inherit;font-size:.92rem;margin:10px 0 0}
+.score{font-size:2.4rem;font-weight:700}
+.chk{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--bd);font-size:.92rem}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:6px;padding:1px 8px;font-size:.78rem;margin-right:4px}
+.wk{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+td,th{border:1px solid var(--bd);padding:7px;text-align:left;vertical-align:top}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Aesthetics SEO Studio</h1>
+<p class="sub">AI-assisted content marketing and SEO optimisation for medical aesthetics clinics · Training-II (TRCS102)</p>
+<nav id="nav"></nav>
+
+<section id="gen" class="card">
+ <b>Content generator</b>
+ <div class="row">
+  <div><label>Treatment</label><select id="tr"></select></div>
+  <div><label>City / locality</label><input id="city" value="Ludhiana"></div>
+  <div><label>Clinic name</label><input id="clinic" value="Your Clinic"></div>
+  <div><label>Content type</label><select id="ty">
+   <option value="blog">Blog outline</option><option value="insta">Instagram caption</option>
+   <option value="gbp">Google Business post</option><option value="meta">Meta title + description</option>
+   <option value="faq">FAQ + schema markup (JSON-LD)</option></select></div>
+ </div>
+ <button class="btn" id="go">Generate</button>
+ <button class="btn alt" id="cp">Copy</button>
+ <pre id="out">Choose options and press Generate.</pre>
+</section>
+
+<section id="seo" class="card hide">
+ <b>SEO and compliance analyser</b>
+ <label>Target keyword</label><input id="kw" value="botox in ludhiana">
+ <label>Paste your page or blog text (use # for headings)</label>
+ <textarea id="txt" placeholder="Paste content here..."></textarea>
+ <button class="btn" id="an">Analyse</button>
+ <div id="res"></div>
+</section>
+
+<section id="cal" class="card hide">
+ <b>4-week content calendar</b>
+ <div class="row"><div><label>Treatment</label><select id="ctr"></select></div></div>
+ <button class="btn" id="mk">Build calendar</button>
+ <div class="wk" id="calout"></div>
+</section>
+
+<section id="map" class="card hide">
+ <b>Programme outcomes and SDG mapping</b>
+ <p><span class="tag">SDG 4</span><b>Quality Education:</b> Patient-education content (FAQs, aftercare, myth-busting) written at a readable level, checked by the analyser’s readability score.</p>
+ <p><span class="tag">SDG 8</span><b>Decent Work and Economic Growth:</b> Helps small clinics and freelancers compete online without a large agency budget, supporting local jobs and ethical marketing.</p>
+ <p><span class="tag">SDG 9</span><b>Industry, Innovation and Infrastructure:</b> Applies automation and NLP-style analysis (templates, scoring, schema markup) to a traditional healthcare-services sector.</p>
+ <div class="wk"><table>
+ <tr><th>PO</th><th>How the project addresses it</th></tr>
+ <tr><td>PO1 Engineering knowledge</td><td>Text processing, scoring algorithms, readability formulas</td></tr>
+ <tr><td>PO2 Problem analysis</td><td>Identifies SEO gaps and risky medical claims in content</td></tr>
+ <tr><td>PO3 Design and development</td><td>Four-module web tool: generator, analyser, calendar, mapping</td></tr>
+ <tr><td>PO5 Modern tool usage</td><td>JSON-LD schema, keyword clustering, AI-assisted drafting</td></tr>
+ <tr><td>PO6 Society</td><td>Promotes accurate, non-misleading health information</td></tr>
+ <tr><td>PO8 Ethics</td><td>Flags guarantees, “100% safe” claims; adds consult disclaimers</td></tr>
+ <tr><td>PO10 Communication</td><td>Clear patient-facing copy; report and presentation</td></tr>
+ <tr><td>PO12 Lifelong learning</td><td>Self-learning SEO, E-E-A-T and YMYL guidelines</td></tr>
+ </table></div>
+ <p class="sub">Check the PO numbers against your department’s official PO list before submitting.</p>
+</section>
+</main>
+
+<script>
+var T={"Botox (anti-wrinkle)":{k:"botox",ben:"soften frown lines and crow’s feet",faq:[["How long does Botox last?","Results typically last about 3 to 4 months, varying by person and area treated."],["Is Botox safe?","When administered by a qualified doctor, it is widely used, but risks exist. A consultation will cover them."],["Is there downtime?","Most people resume normal activity the same day; your doctor will give specific aftercare."]]},
+"Dermal fillers":{k:"dermal fillers",ben:"restore volume and refine facial contours",faq:[["How long do fillers last?","Duration depends on the product and area, commonly 6 to 18 months."],["Are fillers painful?","Numbing cream or anaesthetic is usually used to improve comfort."],["Can fillers be reversed?","Hyaluronic acid fillers can often be dissolved by a trained practitioner."]]},
+"Laser hair removal":{k:"laser hair removal",ben:"reduce unwanted hair over a course of sessions",faq:[["How many sessions are needed?","Most people need several sessions spaced weeks apart; your doctor will assess your skin and hair type."],["Is it permanent?","It offers long-term reduction, and results vary between individuals."],["Who is it suitable for?","Suitability depends on skin type, hair colour and medical history, assessed at consultation."]]},
+"Chemical peel":{k:"chemical peel",ben:"improve texture, tone and the look of pigmentation",faq:[["Will my skin peel?","Mild peels cause light flaking; deeper peels cause more visible peeling."],["How often can I have a peel?","This depends on the peel strength and your skin; your dermatologist will advise."],["Is sun protection needed?","Yes, strict sun protection is essential after any peel."]]},
+"PRP / hair restoration":{k:"PRP hair treatment",ben:"support hair density using your own platelet-rich plasma",faq:[["How many PRP sessions are required?","A course of sessions is usual, followed by maintenance, based on clinical assessment."],["Does PRP work for everyone?","Response varies; a doctor should evaluate the cause of hair loss first."],["Is it safe?","It uses your own blood, but it is still a medical procedure with possible side effects."]]},
+"Acne scar treatment":{k:"acne scar treatment",ben:"smooth the appearance of acne scars",faq:[["Which treatment is best for scars?","Options include microneedling, lasers and peels, chosen by scar type."],["How soon will I see results?","Improvement is gradual over several weeks to months."],["Can scars fully disappear?","Scars can often be improved, but complete removal cannot be promised."]]}};
+var $=function(i){return document.getElementById(i)};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+Object.keys(T).forEach(function(k){["tr","ctr"].forEach(function(id){var o=document.createElement("option");o.textContent=k;$(id).appendChild(o)})});
+var tabs=[["gen","Generator"],["seo","SEO analyser"],["cal","Calendar"],["map","PO and SDG map"]];
+tabs.forEach(function(t,i){var b=document.createElement("button");b.textContent=t[1];if(!i)b.className="on";b.onclick=function(){tabs.forEach(function(x){$(x[0]).classList.add("hide")});$(t[0]).classList.remove("hide");[].forEach.call($("nav").children,function(c){c.className=""});b.className="on"};$("nav").appendChild(b)});
+var DISC="Results vary. Book a consultation with a qualified doctor to see if this suits you.";
+$("go").onclick=function(){
+ var t=T[$("tr").value],c=$("city").value||"your city",n=$("clinic").value,ty=$("ty").value,k=t.k,o="";
+ if(ty==="blog"){o="TITLE: "+k+" in "+c+": What to Know Before You Book\n\n# Introduction\nWhy people in "+c+" choose "+k+" to "+t.ben+".\n\n# How the treatment works\n# Who is it suitable for?\n# Benefits and realistic expectations\n# Risks, side effects and aftercare\n# Cost factors in "+c+"\n# How to choose a qualified clinic\n# Frequently asked questions\n# Conclusion and consultation call-to-action\n\nDisclaimer: "+DISC;}
+ else if(ty==="insta"){o=pick(["Thinking about "+k+"? ","Your skin goals, guided by experts. ","Ask us anything about "+k+". "])+n+" in "+c+" can help you "+t.ben+".\n\nBook a consultation (link in bio).\n\n#"+k.replace(/\W/g,"")+" #"+c.replace(/\W/g,"")+" #medicalaesthetics #skincare #dermatology\n\n"+DISC;}
+ else if(ty==="gbp"){o="Learn about "+k+" at "+n+", "+c+". Our team can discuss how it may "+t.ben+". Call today to book a consultation. "+DISC;}
+ else if(ty==="meta"){var ti=k.charAt(0).toUpperCase()+k.slice(1)+" in "+c+" | "+n;o="Title ("+ti.length+" chars, aim 50-60):\n"+ti+"\n\nMeta description:\n"+("Considering "+k+" in "+c+"? Meet qualified doctors at "+n+" and book a consultation to see if it suits you.")}
+ else{var ld={"@context":"https://schema.org","@type":"FAQPage",mainEntity:t.faq.map(function(f){return{"@type":"Question",name:f[0],acceptedAnswer:{"@type":"Answer",text:f[1]}}})};o=t.faq.map(function(f){return "Q: "+f[0]+"\nA: "+f[1]}).join("\n\n")+"\n\n--- JSON-LD ---\n"+JSON.stringify(ld,null,2);}
+ $("out").textContent=o};
+$("cp").onclick=function(){try{navigator.clipboard.writeText($("out").textContent);$("cp").textContent="Copied";setTimeout(function(){$("cp").textContent="Copy"},1200)}catch(e){}};
+var RISK=["guarantee","guaranteed","100%","permanent","risk-free","no side effect","painless","miracle","cure","instant result","best in","zero risk"];
+function syl(w){w=w.toLowerCase().replace(/[^a-z]/g,"");if(!w)return 0;var m=w.replace(/e$/,"").match(/[aeiouy]+/g);return Math.max(1,m?m.length:1)}
+$("an").onclick=function(){
+ var tx=$("txt").value.trim(),kw=$("kw").value.trim().toLowerCase();
+ if(!tx){$("res").innerHTML="<p class='bad'>Paste some text first.</p>";return}
+ var words=tx.split(/\s+/).filter(Boolean),wc=words.length,low=tx.toLowerCase();
+ var cnt=kw?low.split(kw).length-1:0,dens=kw?cnt*kw.split(/\s+/).length/wc*100:0;
+ var first=words.slice(0,100).join(" ").toLowerCase().indexOf(kw)>-1;
+ var heads=(tx.match(/^#+\s/gm)||[]).length;
+ var sents=tx.split(/[.!?]+/).filter(function(s){return s.trim()}).length||1;
+ var sy=words.reduce(function(a,w){return a+syl(w)},0);
+ var fre=Math.round(206.835-1.015*(wc/sents)-84.6*(sy/wc));
+ var risky=RISK.filter(function(r){return low.indexOf(r)>-1});
+ var disc=/consult|qualified|doctor|dermatolog/.test(low);
+ var cks=[
+  [wc>=300,"Length: "+wc+" words (aim 300+ for a service page)"],
+  [dens>=0.5&&dens<=2.5,"Keyword density "+dens.toFixed(2)+"% (target 0.5-2.5%)"],
+  [first,"Keyword appears in first 100 words"],
+  [heads>=3,"Headings found: "+heads+" (use 3+ with # prefix)"],
+  [fre>=50,"Readability (Flesch) "+fre+" (50+ is easy for patients)"],
+  [disc,"Mentions consultation or qualified doctor (trust and E-E-A-T)"],
+  [risky.length===0,risky.length?"Risky claims: "+risky.join(", "):"No risky medical claims detected"]];
+ var sc=Math.round(cks.filter(function(c){return c[0]}).length/cks.length*100);
+ $("res").innerHTML="<div class='score "+(sc>=80?"ok":sc>=55?"warn":"bad")+"'>"+sc+"/100</div>"+cks.map(function(c){return "<div class='chk'><span class='"+(c[0]?"ok":"bad")+"'>"+(c[0]?"✓":"✗")+"</span><span>"+c[1].replace(/</g,"&lt;")+"</span></div>"}).join("")};
+$("mk").onclick=function(){
+ var t=T[$("tr").value],k=t.k;
+ var w=[["Awareness","Blog: What is "+k+"? A patient’s guide","Instagram carousel: 5 myths about "+k],
+ ["Education","Blog: Risks, side effects and aftercare","Short video: doctor answers top 3 FAQs"],
+ ["Trust","Page: Meet our doctors (credentials)","Google post: patient education, no before/after claims"],
+ ["Conversion","Service page with FAQ schema","Email/WhatsApp: consultation reminder + disclaimer"]];
+ $("calout").innerHTML="<table><tr><th>Week</th><th>Goal</th><th>Long-form</th><th>Social</th></tr>"+w.map(function(r,i){return "<tr><td>"+(i+1)+"</td><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>"}).join("")+"</table>"};
+</script>
+</body>
+</html>
