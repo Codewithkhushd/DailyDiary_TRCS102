@@ -1,0 +1,26 @@
+# Week 01 – Environment Configuration & Programming Fundamentals
+
+## Day 01 – Workspace Setup & Version Control
+- **Topics Covered:** IDE setup, virtual environments, Git initialization, and repository structuring.
+- **Practical Work:** Configured a local Python workspace, initialized a clean Git repository, and verified branch/commit workflows.
+- **Takeaway:** Isolating project dependencies in virtual environments prevents package conflicts during multi-week builds.
+
+## Day 02 – Core Syntax, Control Flow & Modular Functions
+- **Topics Covered:** Conditional logic, iterative loops, function decomposition, and docstrings.
+- **Practical Work:** Wrote reusable utility functions for input validation, string parsing, and structured console reporting.
+- **Takeaway:** Breaking logic into single-responsibility functions improves readability and simplifies unit testing.
+
+## Day 03 – Built-in Data Structures & Comprehensions
+- **Topics Covered:** Lists, tuples, sets, dictionaries, and list/dictionary comprehensions.
+- **Practical Work:** Built lookup tables and frequency counters to process structured student and inventory records.
+- **Takeaway:** Choosing dictionaries and sets for membership checks reduces lookup overhead compared to nested list scans.
+
+## Day 04 – File Handling & Exception Management
+- **Topics Covered:** Reading/writing CSV and JSON files, context managers (`with`), and `try-except` blocks.
+- **Practical Work:** Developed a script that parses raw text/CSV logs, handles missing file paths gracefully, and exports formatted summaries.
+- **Takeaway:** Using context managers ensures file descriptors close automatically even when runtime exceptions occur.
+
+## Day 05 – Weekly Review & Practice Exercise
+- **Topics Covered:** End-to-end console utility combining file I/O, validation, and modular functions.
+- **Practical Work:** Built a menu-driven record manager supporting add, search, update, and CSV export operations.
+- **Takeaway:** Validating edge cases early (empty inputs, malformed rows) prevents downstream data corruption.
